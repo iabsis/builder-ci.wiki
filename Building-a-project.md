@@ -177,5 +177,12 @@ url = http://<redmine url>/
 key = abcd1234efgh
 ~~~
 
+## Methods and Options overriding order
 
+In case of you define the same option into yml + json POST + configuration file, the options will be picked in this order:
+
+1. Attempt to get methods and options from YML
+2. If no methods in YML, attempt to get methods and options from json POST
+3. If no methods defined in both YML or json POST, try to guess automatically the methods
+4. If option requested by method is missing from both YML or json POST, try to get value into config file.
 
