@@ -52,3 +52,29 @@ curl -X 'POST' \
 ~~~
 
 Of course change localhost if you put your builder onto an IP address or domain name.
+
+## Using postman
+
+Simply send a POST of the following json to `http://<ip of your server>:5000/build`
+
+~~~ json
+{
+  "project": "builder-ci",
+  "sources": {
+    "method": "git",
+    "options": {
+      "url": "https://github.com/iabsis/builder-ci",
+      "branch": "master"
+    }
+  },
+  "builder": {
+    "method": "docker",
+    "options": {
+      "image": "builder-bullseye"
+    }
+  },
+  "notify": {
+    "method": "redmine"
+  }
+}
+~~~
