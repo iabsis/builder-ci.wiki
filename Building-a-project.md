@@ -165,3 +165,17 @@ publish:
   options:
     file: builder.rpm
 ~~~
+
+## Fallback options into builder.conf
+
+If you don't want to exposed sensitive data, you can configure fallback options into file `/etc/builder-ci/builder-ci.conf`. If an option is requires by a method (e.g. api key for redmine publish method), this options can be picked from the configuration file.
+
+~~~ conf
+[redmine]
+
+url = http://<redmine url>/
+key = abcd1234efgh
+~~~
+
+
+
