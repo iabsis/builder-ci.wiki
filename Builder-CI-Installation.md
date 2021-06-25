@@ -56,7 +56,7 @@ Builder-CI will build for you all images automatically during installation phase
 The most easy part is installing ready packages for Builder-CI. Despite this is only few command lines, the process may take several minutes depending of your internet speed and server. During this stage, few Docker base images will be fetched (Debian, Centos, ...).
 
 ~~~ bash
-echo "deb [trusted=yes] https://projects.iabsis.com/repository/api-auto-builder/debian buster main" \
+echo "deb [trusted=yes] https://projects.iabsis.com/repository/builder-ci/debian buster main" \
     > /etc/apt/sources.list.d/iabsis.list
 apt update && apt install builder-ci
 ~~~
