@@ -45,3 +45,11 @@ You can easily get logs of a build with the following command:
 ~~~
 builder-ci logs <id>
 ~~~
+
+## Get builder logs
+
+Builder-Ci attempt to provide a lot of logs, by example what command is ran or what issue it encountered. You can have real time logging with the following command.
+
+~~~
+journalctl -u builder-ci-api -u builder-ci-worker -f
+~~~
