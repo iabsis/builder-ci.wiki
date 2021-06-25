@@ -37,3 +37,28 @@ rs.initiate({
    ]
 })
 ~~~
+
+## Installing Docker
+
+Builder-CI may rely on Docker to make builds. Docker is not mandatory if you only want build Debian Package, but most of build requires that you install Docker.
+
+~~~ bash
+curl -s https://download.docker.com/linux/debian/gpg | apt-key add -
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/debian buster stable" \
+    > /etc/apt/sources.list.d/docker.list
+apt update && apt install docker-ce
+~~~
+
+Builder-CI will build for you all images automatically during installation phase.
+
+## Installing Builder-CI
+
+The most easy part is installing ready packages for Builder-CI. Despite this is only few command lines, the process may take several minutes depending of your internet speed and server. During this stage, few Docker base images will be fetched (Debian, Centos, ...).
+
+~~~ bash
+echo "deb [trusted=yes] https://projects.iabsis.com/repository/api-auto-builder/debian buster main" \
+    > /etc/apt/sources.list.d/iabsis.list
+apt update && apt install builder-ci
+~~~
+
+Next step is to check your server sanity before doing your first build.
