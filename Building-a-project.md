@@ -186,3 +186,6 @@ In case of you define the same option into yml + json POST + configuration file,
 3. If no methods defined in both YML or json POST, try to guess automatically the methods
 4. If option requested by method is missing from both YML or json POST, try to get value into config file.
 
+## About meta
+
+Meta are pair of key/value fetched by various methods during build. By example git method will return commit_id which will be then used by redmine notify method. Main different between options and meta is meta is available globally while options is specific for the method currently ran.
