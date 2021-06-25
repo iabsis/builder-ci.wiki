@@ -1,3 +1,5 @@
+# Notify your builder-ci to care of a build
+
 Building any project requires to send a POST with more or less information about the project you wish to build. There are several method to trigger a build:
 
 * Use git hooks (preferred)
@@ -13,3 +15,40 @@ Git hooks is the best way to notify your builder that a new change in your sourc
 
 In all case, you will have to adapt in order to configure `builder_url` and `git_url` which is base git url.
 
+## Using curl
+
+You can use curl with the similar format
+
+~~~ bash
+json='{
+  "project": "builder-ci",
+  "sources": {
+    "method": "git",
+    "options": {
+      "url": "https://github.com/iabsis/builder-ci",
+      "branch": "master"
+    }
+  },
+  "builder": {
+    "method": "docker",
+    "options": {
+      "image": "builder-bullseye"
+    }
+  },
+  "notify": {
+    "method": "redmine"
+  }
+}'
+~~~
+
+And trigger your build with 
+
+~~~ bash
+curl -X 'POST' \
+  'http://localhost:5000/build' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -d ${json}
+~~~
+
+Of course change localhost if you put your builder onto an IP address or domain name.
