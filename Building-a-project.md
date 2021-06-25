@@ -78,3 +78,40 @@ Simply send a POST of the following json to `http://<ip of your server>:5000/bui
   }
 }
 ~~~
+
+# Steps and Methods
+
+Before understand the Json format, you have to know that Builder-CI will run step into this following order:
+
+1. sources : provide methods to fetch source code. The supported method is only git for now, but can be extended in the future.
+1. patcher : provide methods to alter the source code. There is no supported option for now, but patching will be extended in the future.
+1. builder : provide methods to builder your source code. Methods available are docker, pbuilder and rpmbuild.
+1. publish : provide methods to publish your artifacts resulting of your build. Methods available are createrepo, local-folder, redmine and apt-ftparchive.
+
+At each step, the following additional step is executed:
+
+1. notify : provide methods to update the build status. Method available is only redmine, but can be extended in the future.
+
+# Json format
+
+The json format to be send is the following:
+
+~~~ json
+{
+  "project": "<project name>",
+  "<step>": {
+    "method": "<method>",
+    "options": {
+      "<option 1>": "<value 1>",
+      "<option 2>": "<value 2>"
+    }
+  },
+  "<step>": {
+    "method": "<method>",
+    "options": {
+      "<option 1>": "<value 1>"
+    }
+  },
+  ...
+}
+~~~
