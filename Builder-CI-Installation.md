@@ -10,7 +10,7 @@ We assume the rest of this guide is done on a terminal with root access.
 
 Builder-CI uses Listener feature of Mongo replicaset. Mongo can be installed on same server or deployed on another server/cluster. Deployment on same server is straight forward.
 
-~~~
+~~~ bash
 curl -s https://www.mongodb.org/static/pgp/server-${VERSION}.asc | apt-key add -
 echo "deb http://repo.mongodb.org/apt/debian buster/mongodb-org/4.4 main" \
     > /etc/apt/sources.list.d/mongo.list
