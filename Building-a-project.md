@@ -145,6 +145,8 @@ Means:
 4. not method defined for mandatory step publish, auto method will be defined instead.
 5. not method defined for optional step notify, this step will not be run.
 
+You can get an generated json file with all method and options available here : https://projects.iabsis.com/projects/builder-ci/files
+
 # Yaml format
 
 In case of you wish to let the project itself configure how it should be built, you can add a file called `builder.yml` in root of your source code project. This file can contain more or less the same data than the json, excepted step "sources" and attribute "project".
