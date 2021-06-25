@@ -143,4 +143,4 @@ Means:
 2. not method called at optional step patcher, this step will not be run.
 3. docker method called at step builder. Use image builder-bullseye to make the build.
 4. not method defined for mandatory step publish, auto method will be defined instead.
-5. not method defined for option step notify, this step will not be run.
+5. not method defined for optional step notify, this step will not be run.
