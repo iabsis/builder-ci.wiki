@@ -83,14 +83,14 @@ Simply send a POST of the following json to `http://<ip of your server>:5000/bui
 
 Before understand the Json format, you have to know that Builder-CI will run step into this following order:
 
-1. sources : provide methods to fetch source code. The supported method is only git for now, but can be extended in the future.
-1. patcher : provide methods to alter the source code. There is no supported option for now, but patching will be extended in the future.
-1. builder : provide methods to builder your source code. Methods available are docker, pbuilder and rpmbuild.
-1. publish : provide methods to publish your artifacts resulting of your build. Methods available are createrepo, local-folder, redmine and apt-ftparchive.
+1. sources (mandatory): provide methods to fetch source code. The supported method is only git for now, but can be extended in the future.
+1. patcher (optional): provide methods to alter the source code. There is no supported option for now, but patching will be extended in the future.
+1. builder (mandatory): provide methods to builder your source code. Methods available are docker, pbuilder and rpmbuild.
+1. publish (mandatory): provide methods to publish your artifacts resulting of your build. Methods available are createrepo, local-folder, redmine and apt-ftparchive.
 
 At each step, the following additional step is executed:
 
-1. notify : provide methods to update the build status. Method available is only redmine, but can be extended in the future.
+1. notify (optional): provide methods to update the build status. Method available is only redmine, but can be extended in the future.
 
 # Json format
 
@@ -115,3 +115,32 @@ The json format to be send is the following:
   ...
 }
 ~~~
+
+By example:
+
+~~~ json
+{
+  "project": "builder-ci",
+  "sources": {
+    "method": "git",
+    "options": {
+      "url": "https://projects.iabsis.com/git/builder-ci",
+      "branch": "master"
+    }
+  },
+  "builder": {
+    "method": "docker",
+    "options": {
+      "image": "builder-bullseye"
+    }
+  }
+}
+~~~
+
+Means:
+
+1. git method is called at step sources. Gets sources code on https://projects.iabsis.com/git/builder-ci and branch master.
+2. not method called at optional step patcher, this step will not be run.
+3. docker method called at step builder. Use image builder-bullseye to make the build.
+4. not method defined for mandatory step publish, auto method will be defined instead.
+5. not method defined for option step notify, this step will not be run.
