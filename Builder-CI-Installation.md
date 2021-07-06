@@ -6,11 +6,11 @@ The following server specification is known to be able to build all packages tes
 * 4Gb of RAM
 * 50Gb hard drive space
 
-We assume the rest of this guide is done on a terminal with root access.
+The rest of this guide is done on a terminal with root access (sudo su).
 
 ## Installing Mongo
 
-Builder-CI uses Listener feature of Mongo replicaset. Mongo can be installed on same server or deployed on another server/cluster. Deployment on same server is straight forward.
+Builder-CI uses the Listener feature of Mongo replicaset. Mongo can be installed on the same server or deployed on another server/cluster. Deployment on the same server is the simplest option.
 
 ~~~ bash
 ## Install Mongo Repository
@@ -21,10 +21,10 @@ echo "deb http://repo.mongodb.org/apt/debian buster/mongodb-org/4.4 main" \
 ## Install Mongo Package
 apt update && apt install mongodb-server
 
-## Enable replicaset feature into config
+## Enable the replicaset feature
 echo -e "replication:\n   replSetName: \"rs0\"" >> /etc/mongod.conf
 
-## Start Mongo
+## Start Mongo and enable the service
 systemctl enable --now mongod
 
 ## Enter into Mongo console and add this host to replicaset.
@@ -42,7 +42,7 @@ rs.initiate({
 
 ## Installing Docker
 
-Builder-CI may rely on Docker to make builds. Docker is not mandatory if you only want build Debian Package, but most of build requires that you install Docker.
+Docker is not mandatory if you only want to build Debian Package, but most build processes will require that you install Docker to provide clean build environments.
 
 ~~~ bash
 curl -s https://download.docker.com/linux/debian/gpg | apt-key add -
@@ -51,11 +51,10 @@ echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] 
 apt update && apt install docker-ce
 ~~~
 
-Builder-CI will build for you all images automatically during installation phase.
+Builder-CI will automatically build all the required docker images during the installation phase.
 
 ## Installing Builder-CI
-
-The most easy part is installing ready packages for Builder-CI. Despite this is only few command lines, the process may take several minutes depending of your internet speed and server. During this stage, few Docker base images will be fetched (Debian, Centos, ...).
+The installation of Builder-CI includes the installation of the Builder-ci process and the building of various base Docker images used during the build processes. This step will take several minutes depending on your internet speed and server performance.
 
 ~~~ bash
 echo "deb [trusted=yes] https://projects.iabsis.com/repository/builder-ci/debian buster main" \
@@ -63,4 +62,4 @@ echo "deb [trusted=yes] https://projects.iabsis.com/repository/builder-ci/debian
 apt update && apt install builder-ci
 ~~~
 
-Next step is to check your server sanity before doing your first build.
+The next step is to check your server sanity before doing your first build.
