@@ -13,7 +13,7 @@ Nginx can them be used to serve two part of the project :
 
 # Unsafe and quick example
 
-The following Nginx will serve API under /api URL and packages under /<project name>.
+The following Nginx will serve API under `/api` URL and packages under `/<project name>`.
 
 ~~~
 server {
