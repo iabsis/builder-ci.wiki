@@ -62,4 +62,4 @@ echo "deb [trusted=yes] https://projects.iabsis.com/repository/builder-ci/debian
 apt update && apt install builder-ci
 ~~~
 
-The next step is to check your server sanity before doing your first build.
+The next step is to check your server sanity before doing your first build [[Server-sanity-checks]]
